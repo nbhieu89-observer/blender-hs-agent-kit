@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+scratch/
+.DS_Store
+*.blend1
+*.blend2
