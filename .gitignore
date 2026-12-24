@@ -5,3 +5,28 @@ scratch/
 .DS_Store
 *.blend1
 *.blend2
+
+# Environment & secrets
+.env
+.env*
+
+# 3D scenes, exports & media binaries
+*.blend
+*.glb
+*.gltf
+*.fbx
+*.obj
+*.stl
+*.usd*
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.exr
+*.hdr
+*.mp4
+*.mkv
+
+# Local databases
+*.sqlite
+*.duckdb
