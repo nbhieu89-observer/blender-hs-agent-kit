@@ -46,13 +46,16 @@
   2. **Rãnh panel phi phá hủy** (`create_parametric_panel_cutter`): Polyline 1D → `Screw (0°)` → `Bevel` *(bắt buộc phía trên Solidify)* → `Solidify` → `Boolean Difference` (`EXACT`), ẩn cutter trong `99_CUTTERS`.
   3. **Dây cáp võng tự nhiên & ống lưới bện chéo 45°** (`create_catenary_cable`, `create_braided_wireframe_sleeve`): Bezier Catenary Curve + Cylinder 16 cạnh → `Poke` → `Tris-to-Quads` → `Wireframe` + `Array (FIT_CURVE)` + `Curve`.
 
-### 2.4. Kiểm thử, Xuất bản GitHub & Cài đặt Local Windows
+### 2.4. Kiểm thử, Xuất bản GitHub, Cài đặt Local & Chạy thử thành công (23–24/12/2026)
 - **Kiểm thử tự động:** `scaffold_skill.py validate` đạt **6/6 Skill hợp lệ**; `unittest` (`tests/test_kit.py`) đạt **7/7 test pass**.
-- **Xuất bản GitHub:** Đã tạo Project `Blender Hard-Surface Agent Kit` và đẩy toàn bộ 25 file lên repo `nbhieu89-observer/blender-hs-agent-kit` (nhánh `main`, commit `128598a`).
-- **Cài đặt trên máy Windows cá nhân:**
-  - Đã cài thành công **Blender 5.3.1**, `uv`/`uvx`, và add-on **MCP for Blender v2.11** (`C:\Users\Admin\AppData\Roaming\Blender Foundation\Blender\5.3\scripts\addons\blender_mcp.py`).
-  - Đã khắc phục lỗi `No module named 'blender_mcp'` và lỗi quyền `git clone` từ `System32`; clone thành công bộ kit về `C:\Users\Admin\Desktop\blender-hs-agent-kit`.
-  - Đã xác nhận trạng thái kết nối trong Blender: **`✓ Connected on localhost:9876`**.
+- **Xuất bản GitHub:** Đã tạo Project `Blender Hard-Surface Agent Kit` và đẩy toàn bộ 25 file ban đầu lên repo `nbhieu89-observer/blender-hs-agent-kit` (nhánh `main`, commit `128598a`).
+- **Cài đặt & kết nối thành công trên máy Windows cá nhân:**
+  - Đã cài đặt **Blender 5.3.1**, `uv`/`uvx`, và add-on **MCP for Blender v2.11** (`C:\Users\Admin\AppData\Roaming\Blender Foundation\Blender\5.3\scripts\addons\blender_mcp.py`).
+  - Đã khắc phục lỗi `No module named 'blender_mcp'` và lỗi quyền `git clone` từ `System32`; clone bộ kit về `C:\Users\Admin\Desktop\blender-hs-agent-kit`.
+  - Đã kết nối thành công Blender MCP (`✓ Connected on localhost:9876`) với Antigravity Local.
+- **Chạy thực tế bài test Hard-Surface đầu tiên (24/12/2026, commit `28d1f5e`):**
+  - Hoàn thiện Spec Sheet `examples/bt_speaker_alu180_spec.md` và script dựng mẫu tái lập hoàn chỉnh `examples/bt_speaker_alu180.py` (1.033 dòng) cho **Loa Bluetooth vỏ nhôm 180 × 70 × 75 mm**.
+  - Bổ sung hướng dẫn quy trình vận hành hằng ngày vào `README.md` và chuẩn hóa `.gitignore`.
 
 ---
 
@@ -60,14 +63,13 @@
 
 | STT | Hạng mục | Trạng thái | Hành động cần làm |
 | :---: | :--- | :---: | :--- |
-| 1 | Gắn `blender` vào `mcp_config.json` của Antigravity Local trên Windows | Đang chờ chạy lệnh local | Chạy block PowerShell cấu hình `uvx mcp-for-blender setup` & cập nhật `%USERPROFILE%\.gemini\config\mcp_config.json`. |
-| 2 | Chạy bài test dựng mô hình Hard-Surface đầu tiên trên Antigravity Local | Chưa chạy | Mở `C:\Users\Admin\Desktop\blender-hs-agent-kit` bằng Antigravity Local (khi Blender đang mở `localhost:9876`) và chạy prompt test chiếc loa Bluetooth 180×70×75mm. |
-| 3 | Nâng cấp Skill `V1 → V2..V6` theo bộ Benchmark 3 mẫu | Kế hoạch tiếp theo | Chụp 4 góc render từ bài test thật, dùng `blender-visual-critic` chấm điểm `/10`, ghi nhận lỗi vào Anti-patterns và chạy `scaffold_skill.py bump`. |
-| 4 | Mở rộng thư viện Skill ngách Kiến trúc / Sản phẩm | Kế hoạch tiếp theo | Tiếp tục nạp thêm 2–4 link YouTube chuyên sâu (ví dụ: dựng nội thất/Archviz lighting, sản phẩm thủy tinh/nhôm) qua `blender-video-to-skill`. |
+| 1 | Kiểm định & nâng cấp Skill `V1 → V2..V6` theo bộ Benchmark 3 mẫu | Bước tiếp theo | Chụp 4 góc render từ `examples/bt_speaker_alu180.py` + 2 mẫu chuẩn khác (nội thất & góc kiến trúc), dùng `blender-visual-critic` chấm điểm `/10`, ghi lỗi vào Anti-patterns và chạy `scaffold_skill.py bump`. |
+| 2 | Mở rộng thư viện Skill ngách Kiến trúc / Sản phẩm | Kế hoạch tiếp theo | Tiếp tục nạp thêm 2–4 link YouTube chuyên sâu (ví dụ: dựng nội thất/Archviz lighting, sản phẩm thủy tinh/nhôm) qua `blender-video-to-skill`. |
+| 3 | Tích hợp luồng Hybrid cho đạo cụ hữu cơ (nếu cần) | Tùy chọn | Bật **Poly Haven** (HDRI/PBR miễn phí) hoặc cấu hình thêm **Meshy / Tripo MCP** cho các đạo cụ hữu cơ đặt kèm trong cảnh kiến trúc. |
 
 ---
 
 ## 4. Ghi chú & Rủi ro cần lưu ý
 - **Phân tách môi trường Cloud vs. Local:** Phiên Antigravity Cloud không truy cập được `localhost:9876` hay ổ `D:\` trên Windows; toàn bộ lệnh điều khiển Blender MCP trực tiếp cần chạy từ **Antigravity Local** mở thư mục dự án trên máy Windows.
-- **Đường dẫn `uvx` trên Windows GUI:** Nên khai báo đường dẫn tuyệt đối của `uvx.exe` trong `mcp_config.json` để tránh lỗi `spawn uvx ENOENT` và lưu file JSON ở định dạng **UTF-8 không BOM**.
-- **Tận dụng tài nguyên miễn phí:** Nên bật tùy chọn **Poly Haven** ngay trong tab `MCP for Blender` của Blender 5.3 để lấy HDRI ánh sáng và vật liệu PBR miễn phí cho các cảnh sản phẩm & kiến trúc.
+- **Đường dẫn `uvx` trên Windows GUI:** Giữ đường dẫn tuyệt đối của `uvx.exe` trong `mcp_config.json` (lưu UTF-8 không BOM) để tránh lỗi `spawn uvx ENOENT`.
+- **Tận dụng tài nguyên miễn phí:** Bật tùy chọn **Poly Haven** ngay trong tab `MCP for Blender` của Blender 5.3 để lấy HDRI ánh sáng và vật liệu PBR miễn phí cho các cảnh sản phẩm & kiến trúc.
